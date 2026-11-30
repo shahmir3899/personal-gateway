@@ -55,11 +55,14 @@ DATABASE_URL="$KODERKIDS_DATABASE_URL" \
     --workers 2 &
 PIDS+=("$!")
 
+# --access-logfile -: one line per API request in the Render logs (none were logged before
+# 30 Nov 2026, so a successful call looked like no call at all).
 echo "==> Starting educationai (EducationAI) on 127.0.0.1:8002..."
 "$EDUCATIONAI_VENV_GUNICORN" config.wsgi:application \
     --chdir "$EDUCATIONAI_DIR" \
     --bind 127.0.0.1:8002 \
     --timeout "$GUNICORN_TIMEOUT" \
+    --access-logfile - \
     --workers 2 &
 PIDS+=("$!")
 
